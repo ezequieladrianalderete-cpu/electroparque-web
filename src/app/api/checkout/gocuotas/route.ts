@@ -3,12 +3,12 @@ import { createClient } from '@supabase/supabase-js';
 import { findActiveOffer, applyOffer } from '@/lib/offers';
 import { faltaStock } from '@/lib/stock';
 
-import { urlTienda } from '@/lib/urlTienda';
+import { urlTienda, urlVuelta } from '@/lib/urlTienda';
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { items, orderId, customerEmail, customerPhone } = body;
+    const { items, orderId, customerEmail, customerPhone, volver } = body;
 
     const sucursalEmail = process.env.GOCUOTAS_EMAIL;
     const apiKey = process.env.GOCUOTAS_API_KEY;
@@ -73,8 +73,8 @@ export async function POST(req: NextRequest) {
       },
       body: JSON.stringify({
         amount_in_cents: amountInCents,
-        url_success: `${baseUrl}/checkout/resultado?status=success&order=${orderId}`,
-        url_failure: `${baseUrl}/checkout/resultado?status=failure&order=${orderId}`,
+        url_success: urlVuelta(volver, orderId, 'success'),
+        url_failure: urlVuelta(volver, orderId, 'failure'),
         order_reference_id: orderId || '',
         webhook_url: `${baseUrl}/api/webhook/gocuotas`,
         email: customerEmail || '',

@@ -3,12 +3,12 @@ import { createClient } from '@supabase/supabase-js';
 import { findActiveOffer, applyOffer } from '@/lib/offers';
 import { faltaStock } from '@/lib/stock';
 
-import { urlTienda } from '@/lib/urlTienda';
+import { urlTienda, urlVuelta } from '@/lib/urlTienda';
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { items, orderId, customerEmail } = body;
+    const { items, orderId, customerEmail, volver } = body;
 
     const accessToken = process.env.MERCADOPAGO_ACCESS_TOKEN;
     if (!accessToken) {
@@ -55,9 +55,9 @@ export async function POST(req: NextRequest) {
     const preferenceBody = {
       items: verifiedItems,
       back_urls: {
-        success: `${baseUrl}/checkout/resultado?status=success&order=${orderId}`,
-        failure: `${baseUrl}/checkout/resultado?status=failure&order=${orderId}`,
-        pending: `${baseUrl}/checkout/resultado?status=pending&order=${orderId}`,
+        success: urlVuelta(volver, orderId, 'success'),
+        failure: urlVuelta(volver, orderId, 'failure'),
+        pending: urlVuelta(volver, orderId, 'pending'),
       },
       auto_return: 'approved',
       external_reference: orderId || '',
