@@ -2,6 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 
 interface OrderForNotify {
   order_number: string;
+  tienda?: string | null;
   customer_name: string;
   customer_phone: string;
   customer_email: string | null;
@@ -34,10 +35,10 @@ export async function notifyNewSale(order: OrderForNotify) {
       body: JSON.stringify({
         from: process.env.RESEND_FROM_EMAIL || 'Electro Parque <onboarding@resend.dev>',
         to: emails,
-        subject: `🎉 Nueva venta #${order.order_number} — $${total}`,
+        subject: `🎉 Nueva venta${order.tienda === 'volt' ? ' VOLT' : ''} #${order.order_number} — $${total}`,
         html: `
           <div style="font-family:sans-serif;max-width:480px">
-            <h2 style="color:#1c2f6b">🎉 Nueva venta confirmada</h2>
+            <h2 style="color:#1c2f6b">🎉 Nueva venta confirmada${order.tienda === 'volt' ? ' en VOLT' : ''}</h2>
             <p><strong>Pedido:</strong> #${order.order_number}</p>
             <p><strong>Cliente:</strong> ${order.customer_name} — ${order.customer_phone}${order.customer_email ? ` — ${order.customer_email}` : ''}</p>
             ${addrText ? `<p><strong>Envío a:</strong> ${addrText}</p>` : ''}

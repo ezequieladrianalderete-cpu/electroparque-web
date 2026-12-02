@@ -157,6 +157,7 @@ export default function PedidosPage() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
                         {o.order_number && <span className="font-bold text-ep-navy">#{o.order_number}</span>}
+                        {o.tienda === 'volt' && <span className="text-[10px] font-bold bg-black text-white px-2 py-0.5 rounded-full">VOLT</span>}
                         <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${status.color}`}>{status.label}</span>
                         {o.status === 'paid' && !o.stock_synced_at && (
                           <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-700" title="El stock de este pedido todavía no se descontó en stock-app">⚠️ Stock pendiente</span>
@@ -220,7 +221,7 @@ export default function PedidosPage() {
                       {/* Quick WhatsApp + eliminar */}
                       <div className="flex gap-2 flex-wrap">
                         {o.customer_phone && (
-                          <a href={`https://wa.me/54${o.customer_phone.replace(/\D/g,'')}?text=${encodeURIComponent(tab === 'compras' ? `Hola ${o.customer_name}! Te escribimos de Electro Parque por tu pedido #${o.order_number}. ` : `Hola ${o.customer_name}! Vimos que estabas por hacer una compra en Electro Parque y quedó a mitad de camino. ¿Te ayudamos a terminarla?`)}`}
+                          <a href={`https://wa.me/54${o.customer_phone.replace(/\D/g,'')}?text=${encodeURIComponent(tab === 'compras' ? `Hola ${o.customer_name}! Te escribimos de ${o.tienda === 'volt' ? 'VOLT' : 'Electro Parque'} por tu pedido #${o.order_number}. ` : `Hola ${o.customer_name}! Vimos que estabas por hacer una compra en ${o.tienda === 'volt' ? 'VOLT' : 'Electro Parque'} y quedó a mitad de camino. ¿Te ayudamos a terminarla?`)}`}
                             target="_blank" className="inline-flex items-center gap-2 bg-green-500 text-white font-bold text-sm px-4 py-2 rounded-lg hover:bg-green-600 transition-colors">
                             💬 Contactar cliente
                           </a>

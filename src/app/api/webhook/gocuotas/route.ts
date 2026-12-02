@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
     else if (status === 'rejected' || status === 'cancelled' || status === 'expired') newStatus = 'cancelled';
 
     const { data: existingOrder } = await supabase.from('orders')
-      .select('status,order_number,customer_name,customer_phone,customer_email,total,items,shipping_address')
+      .select('status,order_number,customer_name,customer_phone,customer_email,total,items,shipping_address,tienda')
       .eq('id', order_reference_id).single();
 
     // Igual que con Mercado Pago: un aviso repetido no tiene que volver atrás un pedido que ya avanzó

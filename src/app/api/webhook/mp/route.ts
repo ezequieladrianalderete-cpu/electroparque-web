@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
         // Se pide el estado anterior para no mandar el aviso de nuevo si MP reintenta
         // el mismo webhook (algo que hace seguido).
         const { data: existingOrder } = await supabase.from('orders')
-          .select('status,payment_id,order_number,customer_name,customer_phone,customer_email,total,items,shipping_address')
+          .select('status,payment_id,order_number,customer_name,customer_phone,customer_email,total,items,shipping_address,tienda')
           .eq('id', payment.external_reference).single();
 
         // MP repite avisos del mismo pago y también avisa de intentos anteriores (ej. una tarjeta

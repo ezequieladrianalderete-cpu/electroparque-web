@@ -91,6 +91,10 @@ export async function syncOrderToStockApp(epSupabase: any, orderId: string) {
   if (!claimed) return;
 
   const items: any[] = Array.isArray(claimed.items) ? claimed.items : [];
+  // Los pedidos de VOLT (otra marca de Electro Parque) viven en esta misma tabla con tienda = 'volt'
+  // y pasan por acá igual; solo cambia el nombre con el que aparecen.
+  const volt = claimed.tienda === 'volt';
+  const tienda = volt ? 'VOLT' : 'Tienda Web';
   const productIds = items.map(i => i.product_id).filter(Boolean);
   if (!productIds.length) return;
 
@@ -124,11 +128,11 @@ export async function syncOrderToStockApp(epSupabase: any, orderId: string) {
         const quedaWeb = Math.max(0, nuevo - (Number(prod.full_ml) || 0));
         if (quedaWeb <= 1) {
           await avisarTelegram(epSupabase, quedaWeb === 0
-            ? `🛒 Tienda web: se vendió la última unidad de ${item.name || prod.articulo} (${prod.sku || '#' + prod.id}). Quedó en 0: la tienda ya lo muestra SIN STOCK. Hay que reponer.`
-            : `⚠️ Tienda web: se vendió ${item.name || prod.articulo} (${prod.sku || '#' + prod.id}) y queda 1 sola unidad. La tienda muestra "¡Última unidad!".`);
+            ? `🛒 ${tienda}: se vendió la última unidad de ${item.name || prod.articulo} (${prod.sku || '#' + prod.id}). Quedó en 0: la tienda ya lo muestra SIN STOCK. Hay que reponer.`
+            : `⚠️ ${tienda}: se vendió ${item.name || prod.articulo} (${prod.sku || '#' + prod.id}) y queda 1 sola unidad. La tienda muestra "¡Última unidad!".`);
         }
         await stockDb().from('movimientos').insert({
-          fecha, hora, usuario: 'Tienda Web', articulo: item.name || prod.articulo,
+          fecha, hora, usuario: tienda, articulo: item.name || prod.articulo,
           sku: prod.sku, tipo: 'venta', cantidad: qty, stock_anterior: anterior, stock_nuevo: nuevo,
           canal: 'web', monto: Number(item.subtotal) || 0,
         });
@@ -147,9 +151,9 @@ export async function syncOrderToStockApp(epSupabase: any, orderId: string) {
       sku: prod?.sku || null,
       cantidad: qty,
       stock_id: prod?.id || null,
-      cuenta_numero: 'web',
-      cuenta_nombre: 'Tienda Web',
-      usuario: 'Auto (Web)',
+      cuenta_numero: volt ? 'volt' : 'web',
+      cuenta_nombre: tienda,
+      usuario: volt ? 'Auto (VOLT)' : 'Auto (Web)',
       orden: String(claimed.order_number ?? orderId),
       observaciones: prod?.observaciones || null,
       ubicacion: ubicacion || null,
