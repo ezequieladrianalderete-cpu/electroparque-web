@@ -8,6 +8,7 @@ import { WhatsAppButton } from '@/components/store/WhatsAppButton';
 import { InstagramButton } from '@/components/store/InstagramButton';
 import { AnalyticsScripts } from '@/components/store/AnalyticsScripts';
 import { PageViewTracker } from '@/components/store/PageViewTracker';
+import { AvisoVolt } from '@/components/store/AvisoVolt';
 
 // La configuración de la tienda (WhatsApp, redes, analíticas, etc.) se lee en cada página: se guarda 1 minuto
 // para no ir hasta la base del depósito en cada visita. Si la consulta falla no se guarda nada.
@@ -48,6 +49,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Footer settings={settings} />
         <WhatsAppButton />
         <InstagramButton />
+        <AvisoVolt settings={settings} />
       </body>
     </html>
   );

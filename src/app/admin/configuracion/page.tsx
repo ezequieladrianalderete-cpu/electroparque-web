@@ -106,6 +106,12 @@ export default function ConfiguracionPage() {
         </div>
 
         <div className="bg-white rounded-xl border p-5 space-y-4">
+          <div><h2 className="font-bold text-sm">🔀 Aviso: ahora somos VOLT</h2><p className="text-xs text-gray-400 mt-1">Cartel que tapa toda la tienda y lleva a VOLT. No aparece en este panel ni en las pantallas de pago. Campos vacíos = texto de siempre.</p></div>
+          <div><label className="label">Cartel</label><select value={settings.aviso_volt||''} onChange={e=>setSettings(s=>({...s,aviso_volt:e.target.value}))} className="input-field"><option value="">Prendido (la tienda queda bloqueada)</option><option value="off">Apagado (la tienda funciona normal)</option></select></div>
+          {([['aviso_volt_url','Link de VOLT','https://voltargentina.com'],['aviso_volt_titulo','Título','Electro Parque ahora es VOLT'],['aviso_volt_texto','Texto','Nos transformamos: los mismos CarPlay para moto...'],['aviso_volt_boton','Botón','Ir a VOLT']] as [string,string,string][]).map(([key,label,ph])=>(<div key={key}><label className="label">{label}</label><input value={settings[key]||''} onChange={e=>setSettings(s=>({...s,[key]:e.target.value}))} className="input-field" placeholder={ph}/></div>))}
+        </div>
+
+        <div className="bg-white rounded-xl border p-5 space-y-4">
           <h2 className="font-bold text-sm">⚙️ Datos de la tienda</h2>
           {fields.map(([key,label,ph])=>(<div key={key}><label className="label">{label}</label><input value={settings[key]||''} onChange={e=>setSettings(s=>({...s,[key]:e.target.value}))} className="input-field" placeholder={ph}/></div>))}
         </div>
